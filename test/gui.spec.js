@@ -9,7 +9,6 @@ async function keyboardTest(page, id) {
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await page.getByRole("option", { name: "Århusgade 2100" }).waitFor();
   await page.keyboard.press("ArrowDown");

@@ -21,10 +21,8 @@ export class AdresseSearchAPI {
   }
 
   async search(endpoint, query, options = {}) {
-    // Input sanitation using a HTML conversion
-    const sanitationElement = document.createElement('p')
-    sanitationElement.innerHTML = query
-    const cleanQuery = sanitationElement.innerText
+
+    const cleanQuery = encodeURIComponent(query)
 
     if (cleanQuery.length > 73) {
       throw new Error("Search query was too long (73+ characters).");
@@ -61,7 +59,7 @@ export class AdresseSearchAPI {
 
   async get(item) {
     if (!item.id || !item.type) {
-      throw new Error("get() requires id parameter.");
+      throw new Error("get() requires item parameter with id and type.");
     }
     const endpoint = this.getEndpoint(item.type)
     const response = await fetch(
